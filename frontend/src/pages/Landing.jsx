@@ -1,14 +1,17 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { api } from '../api'
 import Icon from '../components/Icon.jsx'
 import { LEVEL_META } from '../levels'
 
-const TIERS = [
-  { key: 'povao', price: 50, line: 'O amor do dia-a-dia, simples e verdadeiro.' },
-  { key: 'aguenta', price: 100, line: 'Para quem já tem a vida mais ou menos organizada.' },
-  { key: 'fofinhos', price: 300, line: 'O círculo mais exclusivo da magia.' },
-]
-
 export default function Landing() {
+  // Nomes, preços e frases vêm do backend (backend/app/levels.py).
+  const [levels, setLevels] = useState([])
+
+  useEffect(() => {
+    api('/levels').then(setLevels).catch(() => {})
+  }, [])
+
   return (
     <div className="landing">
       <header className="landing__top">
@@ -52,12 +55,12 @@ export default function Landing() {
         <h2>Três níveis, três mundos</h2>
         <p className="muted center">Só vês — e só te vêem — pessoas do teu nível.</p>
         <div className="tiers__grid">
-          {TIERS.map((t) => (
-            <article key={t.key} className={`tier tier--${LEVEL_META[t.key].tone}`}>
-              <span className="tier__glyph">{LEVEL_META[t.key].glyph}</span>
-              <h3>{LEVEL_META[t.key].name}</h3>
-              <p className="tier__price">{t.price} <small>MT / mês</small></p>
-              <p className="muted">{t.line}</p>
+          {levels.map((l) => (
+            <article key={l.key} className={`tier tier--${LEVEL_META[l.key]?.tone}`}>
+              <span className="tier__glyph">{LEVEL_META[l.key]?.glyph}</span>
+              <h3>{l.name}</h3>
+              <p className="tier__price">{l.price} <small>MT / mês</small></p>
+              <p className="muted">{l.tagline}</p>
             </article>
           ))}
         </div>

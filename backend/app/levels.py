@@ -17,7 +17,7 @@ LEVELS: dict[str, dict] = {
         "key": "fofinhos",
         "name": "Fofinhos",
         "price": 300,
-        "tagline": "O círculo mais exclusivo da magia.",
+        "tagline": "Amor da tua vida + futuro.",
         "perks": ["Ver perfis do nível Fofinhos", "Matches e conversas ilimitadas", "Válido por 30 dias"],
     },
 }

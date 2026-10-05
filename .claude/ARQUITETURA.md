@@ -44,7 +44,7 @@ mdamor/
 | `aguenta` | Que se Aguenta | 100 MT | 30 dias |
 | `fofinhos` | Fofinhos | 300 MT | 30 dias |
 
-Os níveis são definidos em `backend/app/levels.py`, que é a única fonte de preços. O frontend só guarda a parte visual, em `src/levels.js`.
+Os níveis são definidos em `backend/app/levels.py`, que é a única fonte de nomes, preços, frases (`tagline`) e vantagens (`perks`). A landing e a página de níveis lêem-nos de `GET /api/levels`. O frontend só guarda a parte visual, em `src/levels.js`.
 
 - Um utilizador tem `level` e `level_expires_at`. A propriedade `has_active_level` é verdadeira quando o nível existe e ainda não expirou.
 - A regra é aplicada **no servidor**, em `compatible_filter()` (`routers/discover.py`). Uma pessoa B aparece para A, ou pode receber um swipe de A, só se cumprir tudo isto:
